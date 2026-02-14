@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  scraper:
+    build: .
+    container_name: mcc-gazette-scraper
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/data
+    ports:
+      - "8080:8080"
